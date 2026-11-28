@@ -10,6 +10,7 @@ import {
   Label,
   TextField,
 } from "@heroui/react";
+import { redirect } from "next/navigation";
 
 const AddNewUserForm = () => {
   const onSubmit = async (e) => {
@@ -33,6 +34,10 @@ const AddNewUserForm = () => {
 
     const result = await res.json();
     console.log("after submission :", result);
+
+    if (result.success) {
+      redirect("/users");
+    }
   };
   return (
     <div className="flex justify-center ">
